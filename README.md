@@ -12,3 +12,15 @@ npm i @yuntower/yuntower-account-node-sdk
 ```
 
 Provide by YunTower
+
+### 兑换重定向授权码
+
+发起授权时使用 `redirect_url` 的场景，兑换时传入相同的原始地址：
+
+```ts
+const token = await sdk.getUserToken(code, {
+  redirectUri: 'http://localhost:5173/user/login',
+});
+```
+
+地址不包含授权完成后追加的 `code`、`state` 等参数。

@@ -138,6 +138,8 @@ class YunTowerAccountSDK {
   async getUserToken(
     code: string,
     options?: {
+      /** 发起授权时传入的原始回调地址 */
+      redirectUri?: string;
       accessTokenExpiresIn?: number;
       refreshTokenExpiresIn?: number;
     },
@@ -164,6 +166,7 @@ class YunTowerAccountSDK {
       appsecret: this.config.appsecret,
       code,
     };
+    if (options?.redirectUri !== undefined) data.redirect_uri = options.redirectUri;
     if (
       options?.accessTokenExpiresIn != null &&
       options.accessTokenExpiresIn > 0
